@@ -12,6 +12,16 @@
 **Node RASP** is SAP's extended version of the Node.js runtime capable of real-time attack detection and mitigation. Node RASP represents a fully compatible alternative to using plain Node.js. The runtime employs taint-lexical analysis for precise mitigation of SQL and NoSQL Injection and URL Traversal.
 
 ## Introduction
+
+### Motivation
+How can SAP Cloud Platform protect applications and services running on the platform from injection based attacks. 
+The central idea concerning Runtime Application Self-protection (with Tainting) is to use the fact that the platform controls the runtime environment for applications and services and enrich the platform by introducing additional functionality to detect injection based attacks by marking untrusted information like user input. As of now, runtimes enable and encourage application developers to write secure code in which the latter sanitize potential user input. This adds to the other (core) responsibilities of application developers and introduces a potential point of failure. In practice, it is very hard for application developers to not miss any security-sensitive location or attack type. 
+
+In addition, more and more Open Source Software is used as part of SAP products, and not all this code is thoroughly analyzed for the correct usage of the expected sanitizations. The solution described in this document is applied to the platform and thus introduces a second line of defense for applications as a whole, including open source or other 3rd party components.
+
+The technique called _Tainting_ applies the following logic: Whenever untrusted input enters the application, this input is marked by the platform as _tainted_, i.e. the runtime environment stores information that this input comes from an untrusted source. This information is preserved through the whole logic of an application, even if the actual data is processed further by e.g. string operations. As soon as the application is ready to apply the data in a security-sensitive execution target (e.g. by executing an SQL statement in case of SQL injection attacks), the evaluation happens. Right before executing the potentially malicious statement, the runtime environment analyzes the statement for any included “tainted” components. This analysis decides whether the originally intended logic of the statement is changed by “tainted” components.  If so, the statement is blocked or sanitized, otherwise it will be executed as originally intended.
+
+
 ### Objectives
 
 **Objective 1: _Second line of defense for Node.js Applications_**
