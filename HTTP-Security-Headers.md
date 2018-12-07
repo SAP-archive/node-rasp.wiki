@@ -58,7 +58,7 @@ You can also change the default options for the security header directly on the 
 OutgoingMessage.prototype.setSecurityHeaders({ 'addHeaders': false });
 ```
 
-# Security Headers
+# Default Values
 There are multiple security headers for HTTP communication. Some are useful for a broad variety of content types. Others are only applicable for HTML-based communication. In the following table, different security headers are listed. For each security header a short description is presented and its usage for different content types is shown. The presented configuration is a trade-off between compatibility and security.
 
 | **Header** | **Value** | **Description** | **All HTTP** | **HTML** |
